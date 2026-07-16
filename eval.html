@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>港美股用户视角 · TQX 超级图表中立评价</title><style>
+:root{--bg:#0a1019;--panel:#0e1622;--card:#131d2c;--line:#1e2a3a;--line2:#2a3a4f;--txt:#e6edf3;--txt2:#94a3b8;--txt3:#5e6e82;--panda:#00d09c;--ai:#7b6cf6;--up:#00c896;--down:#ff5667;--warn:#ffb547;--us:#4d9fff;--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Arial,sans-serif;--mono:"SF Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);font-size:14px;line-height:1.75;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#2a3a4f;border-radius:5px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(14,22,34,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 24px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:1px}
+.brand-logo-img{width:78px;height:22px;display:block}
+.brand .prod{font-weight:500;font-size:13px;color:var(--txt2);border-left:1px solid var(--line);padding-left:9px;letter-spacing:0}
+.topbar .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--txt);font-size:13px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#1b2840}.btn.primary{background:var(--panda);color:#062a22;border-color:transparent;font-weight:700}
+.cover{padding:52px 24px 24px;text-align:center;background:radial-gradient(900px 300px at 50% -40%,rgba(0,208,156,.12),transparent),radial-gradient(700px 260px at 50% 0,rgba(123,108,246,.10),transparent)}
+.cover h1{font-size:28px;font-weight:800}
+.cover .tag{display:inline-block;margin-top:12px;padding:6px 16px;border-radius:30px;background:rgba(0,208,156,.12);border:1px solid rgba(0,208,156,.35);color:var(--panda);font-size:13px;font-weight:600}
+.cover p{color:var(--txt2);max-width:680px;margin:12px auto 0;font-size:13px}
+.wrap{max-width:820px;margin:0 auto;padding:24px 30px 70px}
+h2{font-size:19px;font-weight:750;margin:32px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px}
+h2 .em{font-size:21px}
+p{margin:9px 0;color:#cdd7e2}strong{color:var(--txt);font-weight:700}
+.lead{color:var(--txt2);font-size:13px}
+ul{margin:9px 0 9px 4px;padding-left:22px}li{margin:6px 0;color:#cdd7e2}
+blockquote{margin:16px 0;padding:14px 18px;background:rgba(123,108,246,.08);border-left:3px solid var(--ai);border-radius:0 8px 8px 0;color:#c9c2ff;font-size:14px;line-height:1.7}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th{background:#0E3A53;color:#fff;text-align:left;padding:10px 13px;font-weight:600;font-size:12.5px}
+td{padding:10px 13px;border-top:1px solid var(--line);color:#cdd7e2;vertical-align:top}
+tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+.persona{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:6px 0 4px}
+.persona .av{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#00d09c,#16c7a8);display:flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 auto}
+.persona .pd{font-size:13px;color:#cdd7e2;line-height:1.6}
+.persona .pd b{color:var(--txt)}
+.rating{display:inline-flex;align-items:baseline;gap:4px;background:rgba(0,208,156,.1);border:1px solid rgba(0,208,156,.35);border-radius:8px;padding:3px 11px;color:var(--panda);font-weight:700;font-size:13px;margin-left:6px}
+.rating b{font-size:18px}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.vbox{border-radius:12px;padding:15px 17px;border:1px solid var(--line)}
+.vbox h4{font-size:14px;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.vbox p{font-size:12.5px;color:#cdd7e2;margin:5px 0}
+.vbox.use{background:rgba(77,159,255,.06);border-color:rgba(77,159,255,.3)}.vbox.use h4{color:var(--us)}
+.vbox.pay{background:rgba(255,181,71,.06);border-color:rgba(255,181,71,.3)}.vbox.pay h4{color:var(--warn)}
+.vtag{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:700}
+.vtag.y{background:rgba(0,200,150,.16);color:var(--up)}.vtag.n{background:rgba(255,86,103,.16);color:var(--down)}.vtag.m{background:rgba(255,181,71,.16);color:var(--warn)}
+.concern{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--down);border-radius:0 9px 9px 0;padding:11px 14px;margin:9px 0}
+.concern b{color:var(--txt)}
+.willtag{font-weight:700;font-family:var(--mono)}
+.y{color:var(--up)}.n{color:var(--down)}.m{color:var(--warn)}
+.scorecard td:nth-child(2){font-family:var(--mono);font-weight:700;text-align:center;width:90px}
+.bar{display:inline-block;height:6px;border-radius:3px;background:var(--panda);vertical-align:middle;margin-left:6px}
+.footer{text-align:center;color:var(--txt3);font-size:12px;padding:26px;border-top:1px solid var(--line)}
+@media print{
+  body{background:#fff;color:#1a2433}
+  .topbar,.no-print{display:none!important}
+  .cover{padding:8px 0 14px;background:none}.cover h1{color:#0E3A53;font-size:20pt}.cover .tag{color:#0a9b78;background:#eafaf5;border-color:#bfe9dd}.cover p{color:#445}
+  .wrap{max-width:100%;padding:0 8mm}
+  h2{color:#0E3A53;font-size:14pt;border-color:#cdd9e0;page-break-after:avoid}
+  p,li{color:#222}strong,td strong{color:#0E3A53}
+  blockquote{background:#f4f2fe;color:#3b2f8a;border-color:#7b6cf6;page-break-inside:avoid}
+  th{background:#0E3A53!important}td{color:#222}
+  table,.persona,.verdict,.vbox,.concern,blockquote{page-break-inside:avoid}
+  .persona{background:#f6f9fb;border-color:#dbe5ec}.persona .pd{color:#333}.persona .pd b{color:#0E3A53}
+  .vbox.use{background:#eef5ff}.vbox.pay{background:#fff7ea}.vbox p{color:#333}
+  .concern{background:#fbf3f4;border-color:#ff5667}.concern b{color:#0E3A53}
+  .rating{background:#eafaf5;border-color:#bfe9dd;color:#0a7a5e}
+  .y{color:#0a8a5e}.m{color:#b8841f}.n{color:#d64550}
+  .footer{color:#889}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:13mm 0}
+}
+</style></head>
+<body>
+<div class="topbar no-print">
+  <div class="brand"><img class="brand-logo-img" src="assets/images/tqx-wordmark.png" alt="TQX"><span class="prod">用户评价</span></div>
+  <div class="sp"></div>
+  <a class="btn" href="index.html">← 返回超级图表</a>
+  <button class="btn primary" onclick="window.print()">⬇ 下载 / 打印 PDF</button>
+</div>
+<div class="cover">
+  <h1>港美股用户视角 · TQX 超级图表中立评价</h1>
+  <div class="tag">我会用吗？我会为 AI 和特定指标付费吗？</div>
+  <p>以一名真实港美股散户的视角，给出尽量中立、带保留的评价，并明确"使用"与"付费"的边界与条件。</p>
+</div>
+<div class="wrap">
+
+  <h2><span class="em">🧑‍💻</span> 我的身份设定</h2>
+  <div class="persona">
+    <div class="av">🧑‍💻</div>
+    <div class="pd">用港美股 <b>2 年</b>的散户：日常用 <b>富途 / 老虎</b>看盘下单，偶尔开 <b>TradingView</b>画图。会看 K 线、MACD、RSI，懂一点期权，盘前盘后会瞄一眼。<b>不是高频玩家，也不是纯小白。</b><br>月均愿意为工具花的钱：<b>$0，除非真的省时间、或帮我赚到 / 少亏钱。</b></div>
+  </div>
+
+  <h2><span class="em">👀</span> 第一印象：有被吸引到 <span class="rating"><b>7</b>/10</span></h2>
+  <ul>
+    <li><b>"AI 看得懂"这点戳到我了。</b>我看 RSI/MACD 经常"知道是什么，但不知道现在该信哪个"。如果 AI 能用人话说"动量转强、但高位有回踩风险"并标个置信度，比一堆指标线更有用——<b>这是我愿意打开它的第一理由。</b></li>
+    <li><b>港美股本地化确实顺。</b>盘前盘后一键开关、美东时区、财报季日历、港股窝轮牛熊与美股期权链放一起——TradingView 做得糙、券商做得散，它整合得不错。</li>
+    <li><b>订单流 / Level2 解读卡</b>对我有吸引力，我一直看不懂盘口主力在干嘛。</li>
+  </ul>
+  <p class="lead">一句话：作为"看盘 + 分析"工具，我有兴趣，会去免费试。</p>
+
+  <h2><span class="em">⚠️</span> 但作为用户，我有几个真实顾虑（中立的关键）</h2>
+  <div class="concern"><b>1. AI 我信不过——最大的疑虑。</b><br>"偏多、置信度 78%"，这个 78% 怎么来的？回测胜率有公开吗？还是把几个指标加权包装成一个分数？我怕"看起来专业、其实是黑箱"，跟着做亏了算谁的。它写"不构成投资建议"我理解，但这也意味着出事我自负——那我凭什么为一个不负责的信号付费？</div>
+  <div class="concern"><b>2. 数据这关我会较真。</b><br>真上线后：行情实时吗？延迟多少？Level2/期权数据是真授权还是凑的？我券商已免费给我实时报价 + 一定的 L2，它要我额外付费买数据，门槛很高。</div>
+  <div class="concern"><b>3. 我已经有三个 App 了，为什么要加第四个？</b><br>下单在券商、画图在 TradingView、社区在雪球/Reddit。新工具要挤进日常，得有一个"只有它能给"的理由，否则装了也会忘。</div>
+  <div class="concern"><b>4. 新产品，我有迁移和存活顾虑。</b><br>把自选、画线、配置都搬过去，万一它倒了 / 涨价了怎么办？TradingView 我知道它跑不了。</div>
+
+  <h2><span class="em">✅</span> 我会用吗？</h2>
+  <div class="verdict">
+    <div class="vbox use"><h4>会用 <span class="vtag y">YES · 仅免费层</span></h4>
+      <p>免费试是低成本的。我大概率会把它当 <b>"AI 解盘 + 港美股看盘"的副屏工具</b>，财报季、看不懂盘口时打开。</p>
+      <p>但主力下单还在券商、专业画图可能还用 TradingView——它一开始是 <b>"加一个"，不是"换掉谁"。</b></p>
+    </div>
+    <div class="vbox pay"><h4>会付费吗？ <span class="vtag m">默认不会 · 有条件</span></h4>
+      <p>散户对订阅极度敏感，而且券商把很多东西免费给了。</p>
+      <p>能让我付费的，<b>不是图表和通用指标，而是"别处拿不到、且省时间/避坑"的独家能力。</b></p>
+    </div>
+  </div>
+
+  <h2><span class="em">💳</span> 付费意愿拆解</h2>
+  <table>
+    <thead><tr><th>付费点</th><th>态度</th><th>我的真实想法</th></tr></thead>
+    <tbody>
+      <tr><td>基础图表 / 通用指标</td><td><span class="willtag n">绝不付费</span></td><td>TradingView 免费够用，券商也白给。</td></tr>
+      <tr><td>AI 智能指标 / AI 助手</td><td><span class="willtag m">有条件</span></td><td>前提是亮出<b>可验证的历史准确率/回测</b>，且解读真帮我做决定、省研究时间。否则当免费彩蛋用。</td></tr>
+      <tr><td><b>特定独家指标</b><br>订单流大单 / 异常期权 / 因子体检</td><td><span class="willtag y">最可能付费</span></td><td>这是<b>别处拿不到</b>的。能提前发现异动、或 10 分钟否掉一个烂策略——这种"省时间/避坑"的价值我算得清，愿意付。</td></tr>
+      <tr><td>实时数据 / Level2 / 期权链</td><td><span class="willtag m">看价格</span></td><td>要比券商/TradingView 的数据包便宜或更好才考虑，否则不会重复买。</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="em">🔑</span> 让我从"不付费"翻转到"付费"的临界点</h2>
+  <ul>
+    <li><b>AI 给我看得见的战绩</b>——公开信号的历史胜率/收益，哪怕只是"过去 30 天动量信号准确率"，让我从"信仰"变"验证"。</li>
+    <li><b>一个"非它不可"的独家功能</b>——最有戏的是<b>订单流大单警报 + 异常期权</b>，这是券商和 TradingView 都给不好的。</li>
+    <li><b>价格锚定要聪明</b>——贴近 TradingView（月费十几到几十刀）我会直接比较；更打动我的是<b>"免费看 + 关键功能按次/低价订阅"</b>，比如财报季临时开一个月。</li>
+  </ul>
+
+  <h2><span class="em">📊</span> 中立总评</h2>
+  <table class="scorecard">
+    <thead><tr><th>维度</th><th>评分 /10</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>看盘体验 / 本地化</td><td>7.5</td><td>港美股整合顺，比券商集中、比 TV 本地化好</td></tr>
+      <tr><td>差异化吸引力</td><td>8.0</td><td>AI 解读 + 订单流 + 期权窝轮，确实"人无我有"</td></tr>
+      <tr><td>可信度 / 数据</td><td>5.0</td><td>黑箱 AI + 数据来源是最大问号，决定能否付费</td></tr>
+      <tr><td>替换现有工具的能力</td><td>5.0</td><td>短期是"加一个"，不是"换掉谁"</td></tr>
+      <tr><td><b>付费意愿</b></td><td><b>6.0</b></td><td>基础不付费；独家功能(订单流/异常期权/回测)最可能付费</td></tr>
+    </tbody>
+  </table>
+
+  <blockquote>"它最打动我的不是图表本身，而是<b>'看得懂的 AI'和'港美股的独家数据视角'</b>。我会免费用它当副屏；但要我掏钱，<b>别卖给我图表和通用指标，卖给我别人给不了的东西（订单流大单、异常期权、回测体检），并且证明它真的准、真的省我时间。</b> 做到这两点，我每月付个奶茶钱不心疼；做不到，它对我就是个好用的免费玩具。"</blockquote>
+
+  <h2><span class="em">👥</span> 附：不同人群付费意愿对照</h2>
+  <table>
+    <thead><tr><th>人群</th><th>最看重</th><th>付费意愿</th><th>最可能买什么</th></tr></thead>
+    <tbody>
+      <tr><td><b>纯小白</b></td><td>AI 通俗解读、不被劝退</td><td><span class="willtag n">很低</span></td><td>几乎不付费；最多冲动买一次"AI 解盘"</td></tr>
+      <tr><td><b>中阶散户（本报告视角）</b></td><td>省时间、避坑、独家数据</td><td><span class="willtag m">中等·有条件</span></td><td>订单流 / 异常期权 / 回测体检</td></tr>
+      <tr><td><b>短线 / 打板老手</b></td><td>主力资金、盘口、异动</td><td><span class="willtag y">较高</span></td><td>实时 Level2 + 订单流大单警报 + 异常期权</td></tr>
+    </tbody>
+  </table>
+  <p class="lead">结论：付费金主是<b>短线/打板老手</b>与<b>有量化倾向的中阶散户</b>；小白靠免费 AI 扩大基本盘、做转化漏斗，而非直接变现。</p>
+
+</div>
+<div class="footer">© TQX 超级图表 · 港美股用户视角评价 · 个人主观体验，仅供产品参考</div>
+</body></html>

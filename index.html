@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TQX 超級圖表 · 港美股 AI 超級圖表</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- 品牌列 -->
+  <div class="brand">
+    <div class="brand-logo">
+      <img src="assets/images/tqx-symbol.png" alt="TQX">
+    </div>
+  </div>
+
+  <!-- 頂欄 -->
+  <header class="topbar">
+    <div class="logo-text">
+      <img class="tqx-wordmark" src="assets/images/tqx-wordmark.png" alt="TQX">
+      <span class="prod">超級圖表</span>
+    </div>
+    <span class="badge-ai">最懂港美股的 AI 超級圖表</span>
+    <div class="spacer"></div>
+
+    <div class="market-clock" id="mktClock" title="原型模擬市場時鐘，非實時交易所時間">
+      <span class="dot pre"></span>
+      <span id="mktState">美股盤前</span>
+      <span id="mktTime">04:32 ET</span>
+      <span class="sim-tag">模擬</span>
+    </div>
+
+    <div class="lang-pill">
+      <button class="on" data-lang="zht">繁</button>
+      <button data-lang="en">EN</button>
+    </div>
+
+    <button class="tb-btn ghost alert-center-btn" id="alertCenterBtn" aria-label="預警消息">
+      <span class="alert-signal" id="alertSignal" aria-hidden="true"></span>
+      <span class="ic" data-ic="alert" data-ic-size="15"></span>警報
+    </button>
+    <button class="tb-btn ghost" data-open="screener"><span class="ic" data-ic="screener" data-ic-size="15"></span>篩選器</button>
+    <button class="tb-btn primary" id="tradeBtn"><span class="ic" data-ic="trade" data-ic-size="15"></span>交易</button>
+  </header>
+
+  <!-- 第二行：圖表分析工具欄 -->
+  <div class="subbar" id="subbar">
+    <button class="sb-item sb-symbol" data-open="search">AAPL <span class="caret" data-ic="caret" data-ic-size="11"></span></button>
+    <button class="sb-item" data-open="compare"><span class="ic" data-ic="compare" data-ic-size="16"></span>對比</button>
+    <div class="sb-sep"></div>
+    <button class="sb-item sb-tf" data-open="tf">1d <span class="caret" data-ic="caret" data-ic-size="11"></span></button>
+    <button class="sb-item" data-open="type"><span class="ic" data-ic="charttype" data-ic-size="16"></span>蠟燭圖 <span class="caret" data-ic="caret" data-ic-size="11"></span></button>
+    <button class="sb-item" data-open="indicators"><span class="ic" data-ic="indicators" data-ic-size="16"></span>指標 <span class="caret" data-ic="caret" data-ic-size="11"></span></button>
+    <button class="sb-item factor-entry" id="factorEntry" data-open="factors" aria-controls="factorPanel" aria-expanded="false"><span class="ic" data-ic="factor" data-ic-size="16"></span>因子</button>
+    <div class="sb-sep"></div>
+    <button class="sb-item sb-toggle on" id="extToggle" aria-pressed="true"><span class="ic" data-ic="ext" data-ic-size="16"></span><span>含盤前盤後</span></button>
+    <div class="spacer" style="flex:1"></div>
+    <button class="sb-item" data-open="settings" title="偏好設置" aria-label="偏好設置"><span class="ic" data-ic="settings" data-ic-size="16"></span></button>
+  </div>
+
+  <!-- 固定交易上下文：交易所时间 / 策略实例 / 模式 / 账户 / 异常 / 图表标记 -->
+  <section class="trade-context-bar" id="tradeContextBar" aria-label="交易上下文"><!-- JS 填充 --></section>
+
+  <!-- 左側繪圖工具 -->
+  <aside class="tools" id="tools">
+    <button class="tool-btn active" data-tool="cursor" data-tip="十字光標"><span class="ic" data-ic="cursor" data-ic-size="19"></span></button>
+    <div class="tool-sep"></div>
+    <button class="tool-btn" data-tool="trend" data-tip="趨勢線"><span class="ic" data-ic="trend" data-ic-size="19"></span></button>
+    <button class="tool-btn" data-tool="hline" data-tip="水平線"><span class="ic" data-ic="hline" data-ic-size="19"></span></button>
+    <button class="tool-btn" data-tool="rect" data-tip="矩形區間"><span class="ic" data-ic="rect" data-ic-size="19"></span></button>
+    <button class="tool-btn" data-tool="fib" data-tip="斐波那契回調"><span class="ic" data-ic="fib" data-ic-size="19"></span></button>
+    <button class="tool-btn" data-tool="channel" data-tip="平行通道"><span class="ic" data-ic="channel" data-ic-size="19"></span></button>
+    <button class="tool-btn" data-tool="circle" data-tip="圓 / 橢圓"><span class="ic" data-ic="circle" data-ic-size="19"></span></button>
+    <button class="tool-btn" data-tool="arrow" data-tip="箭頭"><span class="ic" data-ic="arrow" data-ic-size="19"></span></button>
+    <button class="tool-btn" data-tool="brush" data-tip="自由畫筆"><span class="ic" data-ic="brush" data-ic-size="19"></span></button>
+    <button class="tool-btn" data-tool="text" data-tip="文字註釋"><span class="ic" data-ic="text" data-ic-size="19"></span></button>
+    <button class="tool-btn" data-tool="measure" data-tip="測量漲跌幅/盈虧比"><span class="ic" data-ic="measure" data-ic-size="19"></span></button>
+    <button class="tool-btn" data-tool="pattern" data-tip="形態標註"><span class="ic" data-ic="pattern" data-ic-size="19"></span></button>
+    <div class="tool-sep"></div>
+    <button class="tool-btn" data-tool="magnet" data-tip="磁吸 OHLC"><span class="ic" data-ic="magnet" data-ic-size="19"></span></button>
+    <button class="tool-btn" data-tool="lock" data-tip="鎖定繪圖"><span class="ic" data-ic="lock" data-ic-size="19"></span></button>
+    <button class="tool-btn" data-tool="hide" data-tip="隱藏繪圖"><span class="ic" data-ic="hide" data-ic-size="19"></span></button>
+    <button class="tool-btn" data-tool="clear" data-tip="清除全部"><span class="ic" data-ic="clear" data-ic-size="19"></span></button>
+  </aside>
+
+  <!-- 中央圖表 -->
+  <main class="main">
+    <div class="chart-head" id="chartHead"><!-- JS 填充 --></div>
+    <div class="chart-stage">
+      <canvas id="chart"></canvas>
+      <div class="chart-legend" id="legend"></div>
+      <div class="chart-state-layer" id="chartStateLayer" aria-live="polite"></div>
+    </div>
+    <!-- 交易抽屜 -->
+    <div class="trade-drawer" id="tradeDrawer"></div>
+  </main>
+
+  <!-- 右側信息面板 -->
+  <aside class="right" id="right">
+    <div class="right-panel-resizer" id="rightPanelResizer" onpointerdown="App.resizeRightPanel(event)" title="拖動調整右側面板寬度" aria-hidden="true"><i></i></div>
+    <div class="right-tabs" id="rightTabs">
+      <div class="rt-main" id="rightMainTabs"></div>
+      <div class="rt-sub" id="rightSubTabs"></div>
+    </div>
+    <div class="right-body" id="rightBody"><!-- JS 填充 --></div>
+  </aside>
+
+  <button class="right-panel-toggle" id="rightPanelToggle" type="button" aria-label="收起右側功能區" title="收起右側功能區">
+    <span class="ic" data-ic="caret" data-ic-size="14"></span>
+  </button>
+
+  <!-- 因子验证：由顶部触发、覆盖右侧、持续跟随当前标的 -->
+  <div class="factor-panel-backdrop" id="factorPanelBackdrop" aria-hidden="true" onclick="App.factorPanelBackdrop(event)">
+    <aside class="factor-panel" id="factorPanel" role="dialog" aria-modal="false" aria-label="我的因子验证分析"></aside>
+  </div>
+
+  <!-- 指标设置：从图表左上角指标管理器打开 -->
+  <div class="layer-settings-backdrop" id="layerSettingsBackdrop" aria-hidden="true" onclick="App.layerSettingsBackdrop(event)">
+    <aside class="layer-settings-drawer" id="layerSettingsDrawer" role="dialog" aria-modal="false" aria-label="指标设置"></aside>
+  </div>
+
+  <!-- 狀態欄 -->
+  <footer class="status">
+    <button class="status-health" data-open="dataStatus"><span class="dot"></span><span id="connState">行情正常 · 0ms</span><span class="caret" data-ic="caret" data-ic-size="10"></span></button>
+    <div class="spacer"></div>
+    <span class="s-link">USD / HKD 多幣種</span>
+  </footer>
+</div>
+
+<!-- 左側工具欄懸浮提示 -->
+<div class="float-tip" id="floatTip"></div>
+<!-- B/S 成交點懸浮摘要 -->
+<div class="trade-marker-pop" id="tradeMarkerPop" role="dialog" aria-live="polite"></div>
+<!-- 下拉容器 -->
+<div class="dropdown" id="dropdown"></div>
+<!-- 模態容器 -->
+<div class="modal-mask" id="modalMask"><div class="modal" id="modal"></div></div>
+<!-- toast -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/logos.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/chart.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

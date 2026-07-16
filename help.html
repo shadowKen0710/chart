@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TQX 超級圖表 · 用戶使用手冊</title>
+<style>
+:root{
+  --bg:#0a1019; --panel:#0e1622; --card:#131d2c; --line:#1e2a3a; --line2:#2a3a4f;
+  --txt:#e6edf3; --txt2:#94a3b8; --txt3:#5e6e82;
+  --panda:#00d09c; --ai:#7b6cf6; --up:#00c896; --down:#ff5667; --warn:#ffb547; --us:#4d9fff; --hk:#ff9d4d;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#2a3a4f;border-radius:5px}
+
+/* 頂部工具條 */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(14,22,34,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 24px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:1px}
+.brand-logo-img{width:78px;height:22px;display:block}
+.brand .prod{font-weight:500;font-size:13px;color:var(--txt2);border-left:1px solid var(--line);padding-left:9px;letter-spacing:0}
+.topbar .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--txt);font-size:13px;cursor:pointer;text-decoration:none;transition:.15s}
+.btn:hover{background:#1b2840}
+.btn.primary{background:var(--panda);color:#062a22;border-color:transparent;font-weight:700}
+.btn.primary:hover{background:#16c7a8}
+
+/* hero */
+.hero{padding:48px 24px 30px;text-align:center;background:radial-gradient(900px 300px at 50% -40%,rgba(0,208,156,.12),transparent),radial-gradient(700px 260px at 50% 0,rgba(123,108,246,.10),transparent)}
+.hero h1{font-size:34px;font-weight:800;letter-spacing:.5px}
+.hero .tag{display:inline-block;margin-top:14px;padding:6px 16px;border-radius:30px;background:rgba(0,208,156,.12);border:1px solid rgba(0,208,156,.35);color:var(--panda);font-size:13px;font-weight:600}
+.hero p{color:var(--txt2);max-width:680px;margin:14px auto 0}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:34px;max-width:1080px;margin:0 auto;padding:30px 24px 80px}
+.toc{position:sticky;top:78px;align-self:start;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px}
+.toc h4{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--txt3);margin-bottom:10px}
+.toc a{display:block;color:var(--txt2);text-decoration:none;font-size:13px;padding:7px 10px;border-radius:7px;border-left:2px solid transparent}
+.toc a:hover{background:var(--card);color:var(--txt)}
+.toc a.on{color:var(--panda);border-left-color:var(--panda);background:rgba(0,208,156,.06)}
+
+.content{min-width:0}
+.content h2{font-size:23px;font-weight:750;margin:42px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.content h2:first-child{margin-top:0}
+.content h3{font-size:16px;font-weight:700;margin:26px 0 10px;color:var(--txt);display:flex;align-items:center;gap:6px}
+.content h3::before{content:"";width:4px;height:15px;background:var(--panda);border-radius:2px;display:inline-block}
+.content p{margin:10px 0;color:#cdd7e2}
+.content strong{color:var(--txt);font-weight:700}
+.content code{font-family:var(--mono);font-size:.88em;background:#0a1019;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--panda)}
+.star{color:var(--warn)}
+
+.content ul,.content ol{margin:10px 0 10px 4px;padding-left:22px}
+.content li{margin:6px 0;color:#cdd7e2}
+.content li.sub{margin-left:20px;list-style:circle;color:var(--txt2)}
+.content ol{counter-reset:n;list-style:none;padding-left:0}
+.content ol>li{counter-increment:n;position:relative;padding-left:34px;margin:12px 0}
+.content ol>li::before{content:counter(n);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--panda);color:#062a22;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+
+blockquote{margin:16px 0;padding:13px 18px;background:rgba(123,108,246,.08);border-left:3px solid var(--ai);border-radius:0 8px 8px 0;color:#c4bcff;font-size:13.5px}
+
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th{background:#0E3A53;color:#fff;text-align:left;padding:11px 13px;font-weight:600;font-size:12.5px}
+td{padding:10px 13px;border-top:1px solid var(--line);color:#cdd7e2;vertical-align:top}
+tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+
+pre.ascii{font-family:var(--mono);font-size:11.5px;line-height:1.45;background:#070c14;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;color:var(--txt2);margin:16px 0}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+
+.footer{text-align:center;color:var(--txt3);font-size:12px;padding:30px;border-top:1px solid var(--line)}
+
+/* 打印 / PDF */
+@media print{
+  body{background:#fff;color:#1a2433;font-size:11pt}
+  .topbar,.toc,.no-print{display:none!important}
+  .hero{padding:10px 0 18px;background:none}
+  .hero h1{color:#0E3A53;font-size:22pt}
+  .hero .tag{color:#0a9b78;background:#eafaf5;border-color:#bfe9dd}
+  .hero p{color:#445}
+  .wrap{display:block;max-width:100%;padding:0 6mm}
+  .content h2{color:#0E3A53;font-size:15pt;border-color:#cdd9e0;page-break-after:avoid}
+  .content h3{color:#143;page-break-after:avoid}
+  .content h3::before{background:#0a9b78}
+  .content p,.content li{color:#222}
+  .content strong,td strong,blockquote strong{color:#0E3A53;font-weight:700}
+  .content code{background:#f1f5f8;color:#0a7a5e;border-color:#dde6ec}
+  blockquote{background:#f4f2fe;color:#3b2f8a;border-color:#7b6cf6}
+  th{background:#0E3A53!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  td{color:#222}
+  table,pre.ascii,blockquote{page-break-inside:avoid}
+  pre.ascii{background:#f5f7fa;color:#334;border-color:#dde6ec}
+  .content ol>li::before{background:#0a9b78;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .footer{color:#889}
+  @page{margin:14mm 0}
+}
+</style>
+</head>
+<body>
+<div class="topbar no-print">
+  <div class="brand">
+    <img class="brand-logo-img" src="assets/images/tqx-wordmark.png" alt="TQX"><span class="prod">用戶手冊</span>
+  </div>
+  <div class="sp"></div>
+  <a class="btn" href="index.html">← 返回超級圖表</a>
+  <button class="btn primary" onclick="window.print()">⬇ 下載 / 打印 PDF</button>
+</div>
+
+<div class="hero">
+  <h1>TQX 超級圖表 · 用戶使用手冊</h1>
+  <div class="tag">最懂港美股的 AI 超級圖表</div>
+  <p>在一個界面完成「看盤 — 分析 — 預警 — 驗證 — 交易」全流程，面向港股 + 美股個人投資者深度適配。</p>
+</div>
+
+<div class="wrap">
+  <nav class="toc no-print">
+    <h4>目錄</h4>
+    <a href="#sec1">一、5 分鐘快速上手</a>
+<a href="#sec2">二、界面總覽（四區結構）</a>
+<a href="#sec3">三、功能詳解</a>
+<a href="#sec4">四、港美股專屬適配速查</a>
+<a href="#sec5">五、這個功能對用戶的核心價值</a>
+<a href="#sec6">六、未來規劃與迭代方向</a>
+<a href="#sec7">七、常見問題 FAQ</a>
+  </nav>
+  <article class="content">
+    <blockquote><strong>定位：最懂港美股的 AI 超級圖表</strong><br>在一個界面完成「看盤 — 分析 — 預警 — 驗證 — 交易」全流程，面向<strong>港股 + 美股</strong>個人投資者深度適配。<br>本手冊對應 TQX 超級圖表高保真原型；文中行情/訂單流/期權/因子數據均為虛擬演示。</blockquote>
+<hr>
+<h2 id="sec1">一、5 分鐘快速上手</h2>
+<table><thead><tr><th>步驟</th><th>操作</th><th>位置</th></tr></thead><tbody><tr><td>① 找標的</td><td>點頂部 <strong>代碼框</strong>（如 <code>AAPL</code>），搜索港美股、支持 ADR↔港股切換</td><td>第二行工具欄最左</td></tr><tr><td>② 調畫法</td><td>選 <strong>時間週期</strong>（1m / 5m / 15m / 1h / 1d）與 <strong>圖表類型</strong>（蠟燭/折線/面積）</td><td>第二行工具欄</td></tr><tr><td>③ 加指標</td><td>點 <strong>指標</strong> → 從「AI 智能指標 / 趨勢 / 震盪 / 港美股專屬」中一鍵添加</td><td>指標庫彈窗</td></tr><tr><td>④ 畫分析</td><td>左側工具欄選 <strong>趨勢線 / 水平線 / 斐波那契</strong>，在圖上標關鍵位</td><td>左側繪圖欄</td></tr><tr><td>⑤ 設預警</td><td>點 <strong>🔔 警報</strong> 設價格 / AI 信號 / 訂單流大單提醒，雲端推送</td><td>頂欄 / 第二行</td></tr></tbody></table>
+<blockquote>💡 任何時候不知道怎麼操作，點右側 <strong>✨ AI 助手</strong>，直接用大白話説：「幫我在 AAPL 日線加 MACD 並標出金叉」。</blockquote>
+<hr>
+<h2 id="sec2">二、界面總覽（四區結構）</h2>
+<p>TQX 沿用專業圖表的「四區」佈局，理解這四塊就理解了整個產品：</p>
+<pre class="ascii">┌────────────────────────────────────────────────────────┐
+│ 頂欄：品牌 · 市場時鐘(盤前/盤中/盤後) · 語言 · 警報 · 交易 │
+├──┬──────────────────────────────────┬────────────────────┤
+│左│  第二行工具欄：代碼/週期/類型/指標   │  右側信息面板        │
+│側│  /模板/警報/佈局/盤前盤後/時區      │  自選·個股決策資訊    │
+│繪│                                    │  期權·窩輪·訂單流    │
+│圖│         中央：K 線主圖              │  策略復盤·AI助手      │
+│工│   （含 AI 浮卡 / 圖例 / 現價線）     │                     │
+│具│                                    │                     │
+│  ├──────────────────────────────────┤                     │
+│  │ 底部：策略應用 · 持倉訂單 · 運行日誌 · 賬戶風控            │
+├──┴──────────────────────────────────┴────────────────────┤
+│ 狀態欄：行情連接 · 多幣種 · 偏好設置                        │
+└────────────────────────────────────────────────────────┘</pre>
+<table><thead><tr><th>區域</th><th>作用</th><th>主要承載</th></tr></thead><tbody><tr><td><strong>頂欄 / 第二行</strong></td><td>看什麼、怎麼看</td><td>選品種、週期、類型、加指標、設警報、改佈局、盤前盤後、時區</td></tr><tr><td><strong>左側工具欄</strong></td><td>在圖上畫判斷</td><td>趨勢線、斐波那契、形態、測量、幾何、文字、磁吸/鎖定</td></tr><tr><td><strong>中央主圖</strong></td><td>核心看盤</td><td>K 線、均線、成交量、盤前盤後底紋、策略真實成交 B/S 點、十字光標</td></tr><tr><td><strong>右側面板</strong></td><td>不離開圖表掌握全局</td><td>自選與個股資訊、訂單流、逐筆成交、港股窩輪、策略復盤</td></tr><tr><td><strong>底部面板</strong></td><td>策略與賬戶執行</td><td>策略應用、持倉、訂單、運行日誌與賬戶風控</td></tr></tbody></table>
+<hr>
+<h2 id="sec3">三、功能詳解</h2>
+<h3>3.1 行情與圖表基礎</h3>
+<ul><li class=""><strong>商品搜索</strong>：輸入代碼/名稱/拼音，打通港美股全市場；ADR 標的（如 <code>09988 阿里巴巴-W</code>）支持 <strong>⇄ ADR↔港股一鍵切換</strong>。</li><li class=""><strong>時間週期</strong>：1m / 5m / 15m / 1h / 1d。</li><li class=""><strong>圖表類型</strong>：蠟燭圖、收盤價折線圖、收盤趨勢面積圖。</li><li class=""><strong>盤前盤後 🌙</strong>：美股圖表顯示盤前（4:00 ET 起）/ 盤後（至 20:00 ET）成交，獨立配色，一鍵開關——美股散戶最在意的能力。</li><li class=""><strong>美東/本地時區 🕐</strong>：底部默認美東時間，可切本地時區，夜盤深色護眼。</li><li class=""><strong>港股復權</strong>：港股支持前 / 後 / 不復權切換，美股使用原始價格。</li><li class=""><strong>去 A 股化</strong>：已移除漲跌停線、支持 T+0 多次買賣標註。</li></ul>
+<h3>3.2 繪圖與標註（左側工具欄）</h3>
+<ul><li class=""><strong>基礎</strong>：趨勢線、水平/垂直線、平行通道、矩形、圓、箭頭、自由畫筆、文字註釋。</li><li class=""><strong>專業</strong>：斐波那契回調/擴展、價格區間與漲跌幅測量、頭寸盈虧比工具、形態標註（頭肩/波浪）。</li><li class=""><strong>輔助開關</strong>：磁吸（吸附 OHLC）、保持繪圖、鎖定防誤觸、隱藏、一鍵清除。</li></ul>
+<h3>3.3 技術指標 &amp; ✨ AI 智能指標 <span class="star">⭐</span>差異化</h3>
+<ul><li class=""><strong>通用指標</strong>：MA/EMA/MACD/RSI/KDJ/BOLL/成交量/VWAP/ATR 等，參數可調、可存模板。</li><li class=""><strong>AI 智能指標</strong>（TQX 招牌）：</li><li class="sub"><strong>動量強弱 AI</strong>：0–100 量化多空動能，&gt;65 偏多、&lt;35 偏空。</li><li class="sub"><strong>趨勢方向 AI</strong>、<strong>資金溫度 AI</strong>、<strong>訂單流信號 AI</strong>。</li><li class="sub">每個 AI 指標都配 <strong>「這是什麼 / 怎麼看 / 適用場景」通俗説明</strong>，並標註<strong>置信度</strong>，讓一般投資者敢用、會用。</li><li class=""><strong>指標模板</strong>：常用組合（趨勢跟蹤 / AI 短線 / 美股盤前）一鍵加載。</li><li class="">中央主圖上的 <strong>AI 浮卡</strong>實時顯示動量、趨勢、資金溫度，點「怎麼看」看解讀、點「問 AI 助手」深入提問。</li></ul>
+<h3>3.4 自選 · 個股決策資訊</h3>
+<ul><li class=""><strong>自選列表</strong>：按全部/美股/港股分組，展示報價與漲跌幅，點擊標的同步切換主圖和下方詳情。</li><li class=""><strong>關鍵事件</strong>：集中展示財務披露、公司會議、分紅和投資者活動。</li><li class=""><strong>盈利與預期</strong>：展示估值、行業中位數、季度收入與淨利、一致目標價和買賣建議。</li><li class=""><strong>持股結構</strong>：展示機構及前 20 投資者集中度、主要投資者排行和內部人活動。</li></ul>
+<h3>3.5 🔔 預警系統（強粘性）</h3>
+<ul><li class=""><strong>觸發條件</strong>：價格、漲跌幅、指標交叉、畫線突破、<strong>✨ AI 信號、🌊 訂單流大單</strong>。</li><li class=""><strong>雲端多端推送</strong>：關閉網頁也能收到 App/郵件推送；美股夜盤可設免打擾時段。</li><li class="">「AI 信號警報」「訂單流大單警報」是通用工具沒有的賣點。</li></ul>
+<h3>3.6 多圖佈局與工作區</h3>
+<ul><li class=""><strong>1 / 2 / 4 宮格</strong>佈局，同時盯多標的或同標的多週期。</li><li class=""><strong>聯動</strong>：品種 / 週期 / 畫線 / 十字光標可選同步。</li><li class=""><strong>雲端同步</strong>：佈局 / 自選 / 指標隨賬號跨設備一致——把「配置」沉澱為用戶資產。</li></ul>
+<h3>3.7 ⛓ 期權鏈（美股專屬）<span class="star">⭐</span>港美股適配</h3>
+<ul><li class=""><strong>期權鏈</strong>：按到期日 / 行權價排列，CALL / PUT 雙向。</li><li class=""><strong>希臘字母</strong>：Delta / Gamma / Theta / Vega，<strong>隱含波動率 IV</strong>、未平倉量 OI。</li><li class=""><strong>🔥 異常期權活動 Unusual Options</strong>：偵測量/OI 異常放大，結合訂單流判定多空押注。</li><li class=""><strong>期權策略構建</strong>：買入認購 / 備兌 / 牛市價差 / 鐵鷹 / 跨式，給出最大盈虧與盈虧比。</li></ul>
+<h3>3.8 🎫 窩輪 / 牛熊證（港股專屬）<span class="star">⭐</span>港美股適配</h3>
+<ul><li class="">按<strong>正股、引伸波幅、街貨量、收回價/打靶距離</strong>篩選認購證/認沽證/牛證/熊證。</li><li class="">可在正股圖上<strong>疊加相關權證關鍵位</strong>。</li><li class="">港股散戶的高頻品種，是 TQX 訂單流能力的天然延伸場景。</li></ul>
+<h3>3.9 🌊 訂單流與逐筆成交<span class="star">⭐</span>差異化</h3>
+<ul><li class=""><strong>資金買賣壓力</strong>：主動買 / 主動賣 / 暗池佔比可視化。</li><li class=""><strong>適配美股市場結構</strong>：聚合多交易所/暗池成交，呈現大單與暗池佔比。</li><li class=""><strong>訂單流解讀卡</strong>：用直白語言説明當前買賣壓力與支撐/壓力，而非只給原始數據。</li><li class=""><strong>逐筆成交</strong>：按時間展示價格、數量與買賣方向，大單高亮。</li></ul>
+<h3>3.10 🧬 策略應用與復盤（TQX 招牌）<span class="star">⭐</span>差異化</h3>
+<ul><li class="">策略的創建、編輯和驗證在<strong>工作流模塊</strong>完成。</li><li class="">超級圖表負責把已保存策略套用到港美股行情、模擬盤 / 實盤與交易後復盤。</li><li class=""><strong>應用評分 + 復盤報告</strong>；夏普、最大回撤、勝率、卡瑪、盈虧比等核心指標。</li><li class=""><strong>當前策略與候選策略對比</strong>：AI 給出迭代建議，應用後在主圖生成新的買入 / 賣出點，對比勝率、回撤與交易次數。</li><li class=""><strong>復盤診斷建議</strong>：指出策略適用場景與調整方向（如「減少追高入場」「收緊移動止損」）。</li></ul>
+<h3>3.11 ✨ AI 助手（體驗代差）<span class="star">⭐</span>差異化</h3>
+<ul><li class="">用<strong>自然語言</strong>操作圖表與解讀盤面：</li><li class="sub">「幫我在 AAPL 日線加 MACD 並標出金叉」→ 自動加指標、標信號</li><li class="sub">「解讀當前訂單流」→ 給出買賣壓力與多空判斷</li><li class="sub">「這隻股票適合現在買入嗎」→ 給 AI 指標讀數 + 風險提示（不構成投資建議）</li><li class="sub">「對比標普500相對強弱」→ 自動疊加基準</li><li class="">這是相對通用工具的<strong>代差優勢</strong>。</li></ul>
+<h3>3.12 ⚡ 交易閉環</h3>
+<ul><li class=""><strong>券商集成</strong>：對接富途 / 老虎 / IBKR 等港美股券商，圖上直接下單 / 改單 / 撤單，憑證本地存儲。</li><li class=""><strong>模擬交易</strong>：紙面交易練手，配合策略回測與復盤，做「學習 — 驗證 — 實盤」漏斗。</li></ul>
+<hr>
+<h2 id="sec4">四、港美股專屬適配速查</h2>
+<table><thead><tr><th>維度</th><th>TQX 的處理</th></tr></thead><tbody><tr><td>交易時段</td><td>按市場自動切換底紋（美股 9:30–16:00 ET；港股含午休）</td></tr><tr><td>盤前盤後</td><td>美股盤前 4:00 / 盤後 20:00 ET 成交段，可開關</td></tr><tr><td>交易制度</td><td>T+0，支持當日多次買賣標註；<strong>移除漲跌停線</strong></td></tr><tr><td>時區</td><td>美東 / 本地雙時區，夜盤深色模式</td></tr><tr><td>標的代碼</td><td>美股字母 / 港股 5 位；ADR↔港股一鍵切換</td></tr><tr><td>基準對比</td><td>內置標普500/納指/道指/恒指/恒生科技疊加</td></tr><tr><td>貨幣</td><td>USD / HKD 多幣種顯示與換算</td></tr><tr><td>衍生品</td><td>港股窩輪與牛熊證</td></tr><tr><td>公司事件</td><td>在自選個股詳情中聚合財務披露、分紅、公司會議與投資者活動</td></tr><tr><td>語言</td><td>繁體（港）/ English（美）雙語</td></tr></tbody></table>
+<hr>
+<h2 id="sec5">五、這個功能對用戶的核心價值</h2>
+<p>TQX 超級圖表不是「再造一個 TradingView」，而是用 <strong>AI + 訂單流 + 策略應用復盤</strong> 的差異化能力，疊加港美股最順手的本地化體驗。對用戶而言，核心價值可以濃縮為四點：</p>
+<ol><li class=""><strong>一個界面，不再來回跳轉。</strong> 看盤、畫線、加指標、設預警、回測、下單串成一條不離開界面的完整鏈路，把分散在多個 App 的動作合併為一次心流。</li></ol>
+<ol><li class=""><strong>AI 把&quot;專業&quot;翻譯成&quot;看得懂&quot;。</strong> AI 智能指標配通俗解讀與置信度、訂單流解讀卡用大白話講買賣壓力、AI 助手用自然語言操作圖表——降低專業門檻，讓一般投資者也敢用、會用，形成體驗代差。</li></ol>
+<ol><li class=""><strong>比通用工具更懂港美股。</strong> 盤前盤後、美東時區、期權與窩輪牛熊、財報季、ADR 雙重上市、繁體與英文——這些不是&quot;翻譯&quot;，而是交易機制層面的重構，直接貼合港美股散戶的真實習慣。</li></ol>
+<ol><li class=""><strong>從&quot;想法&quot;到&quot;驗證與復盤&quot;只需 10 分鐘。</strong> 工作流負責創建策略與因子；超級圖表負責策略交易復盤，以及因子的評分、AI 解釋和事件樣本驗證，讓決策有據可依而非憑感覺。</li></ol>
+<blockquote>一句話：<strong>通用能力夠用、AI 與訂單流領先、港美股體驗最順。</strong></blockquote>
+<hr>
+<h2 id="sec6">六、未來規劃與迭代方向</h2>
+<p>按「用戶價值 × 與目標差距」分四期推進。前兩期是&quot;不輸給通用工具&quot;的防守戰（求快），後兩期是&quot;贏&quot;的進攻戰（求深與生態）。</p>
+<h3>第一期 · 港美股能用 + 看盤基礎（防守 · 已落地原型）</h3>
+<ul><li class="">圖表類型 / 盤前盤後 / 美東時區 / 去 A 股化</li><li class="">全套基礎繪圖 + 主流技術指標</li><li class="">AI 指標通俗化（卡片 + 解讀 + 置信度）</li><li class=""><strong>達成：港美股用戶&quot;能看、能畫、能用 AI&quot;</strong></li></ul>
+<h3>第二期 · 看得專業 + 強粘性</h3>
+<ul><li class="">雲端預警（含 AI / 訂單流警報，多端推送）</li><li class="">港美股自選與個股決策資訊</li><li class="">多圖佈局 + 工作區雲同步</li><li class="">訂單流美股市場結構適配（多交易所 / 暗池）</li><li class=""><strong>目標：形成日活粘性，留住進階用戶</strong></li></ul>
+<h3>第三期 · 港美股深度壁壘（決勝期）</h3>
+<ul><li class="">美股<strong>期權鏈 / 希臘字母 / 異常期權活動</strong>深化</li><li class="">港股<strong>窩輪 / 牛熊證</strong>篩選與正股疊加</li><li class="">港美股<strong>選股篩選器</strong>（PE/股息/52周高低/盤前漲幅 + TQX 因子），選股—看圖閉環</li><li class=""><strong>圖表 AI 助手</strong>升級為操作與解讀的統一入口</li><li class=""><strong>目標：建立&quot;最懂港美股&quot;的差異化壁壘</strong></li></ul>
+<h3>第四期 · 交易閉環 + 生態</h3>
+<ul><li class="">港美股券商集成實盤（富途 / 老虎 / IBKR）</li><li class=""><strong>自定義因子 / 腳本可視化生態</strong>（類 Pine，複用因子模塊），用戶共創內容</li><li class="">社區與觀點（選擇性投入，非主戰場）</li><li class=""><strong>目標：打通&quot;分析—決策—交易&quot;閉環，走向平台化</strong></li></ul>
+<h3>持續演進的方向</h3>
+<ul><li class=""><strong>AI 深化</strong>：從&quot;指標 + 解讀&quot;走向&quot;主動盯盤 + 個性化策略助手&quot;，結合用戶持倉與風險偏好給定製提示。</li><li class=""><strong>數據廣度與質量</strong>：提高財務披露、機構持倉、內部人活動和一致預期的更新速度與可追溯性。</li><li class=""><strong>風險與合規優先</strong>：AI 信號始終標註置信度、明確風險提示、不做薦股；實盤交易後置於合規之後。</li><li class=""><strong>性能優化</strong>：盤前盤後 / 個股數據 / 多圖帶來的前端壓力，靠數據按需加載與 Web 渲染優化解決。</li></ul>
+<hr>
+<h2 id="sec7">七、常見問題 FAQ</h2>
+<p><strong>Q：數據是真實的嗎？</strong></p>
+<p>A：本原型為高保真演示，所有行情/訂單流/期權/因子數據均為虛擬模擬，僅用於展示交互與功能。</p>
+<p><strong>Q：AI 指標能當買賣建議嗎？</strong></p>
+<p>A：不能。AI 指標僅供參考，均標註置信度並附風險提示，<strong>不構成投資建議、不做薦股</strong>，請結合自身判斷。</p>
+<p><strong>Q：港股標的為什麼看不到期權鏈？</strong></p>
+<p>A：期權鏈為美股專屬，港股請查看「窩輪 / 牛熊證」標籤；切換標的後面板會自動適配。</p>
+<p><strong>Q：關掉網頁還能收到預警嗎？</strong></p>
+<p>A：可以。預警運行在雲端，支持 App / 郵件多端推送，並可為美股夜盤設免打擾時段。</p>
+<p><strong>Q：配置會丟嗎？</strong></p>
+<p>A：佈局 / 自選 / 指標隨賬號雲端同步，跨設備一致。</p>
+  </article>
+</div>
+
+<div class="footer">© TQX 超級圖表 · 高保真原型 · 數據為虛擬演示，僅供展示</div>
+
+<script>
+// TOC 高亮
+const links=[...document.querySelectorAll('.toc a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){let idx=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)idx=i});links.forEach((a,i)=>a.classList.toggle('on',i===idx));}
+window.addEventListener('scroll',onScroll);onScroll();
+links.forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});});
+</script>
+</body>
+</html>

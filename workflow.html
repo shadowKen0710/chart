@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TQX 工作流 · 策略與因子</title>
+<style>
+:root{
+  --bg:#0a1019;--panel:#0e1622;--card:#131d2c;--line:#1e2a3a;--line2:#2a3a4f;
+  --txt:#e6edf3;--txt2:#94a3b8;--txt3:#5e6e82;--panda:#00d09c;--ai:#7b6cf6;
+  --up:#00c896;--down:#ff5667;--warn:#ffb547;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);font-size:14px;-webkit-font-smoothing:antialiased}
+.topbar{height:48px;display:flex;align-items:center;gap:12px;padding:0 22px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px}
+.brand-logo-img{width:78px;height:22px;display:block}
+.brand span{font-weight:500;color:var(--txt2);font-size:13px;border-left:1px solid var(--line);padding-left:9px}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;border-radius:7px;border:1px solid var(--line2);background:var(--card);color:var(--txt);text-decoration:none;font-size:13px;cursor:pointer}
+.btn.primary{background:var(--panda);border-color:transparent;color:#062a22;font-weight:700}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 48px)}
+.side{border-right:1px solid var(--line);background:var(--panel);padding:16px}
+.side h4{font-size:11px;color:var(--txt3);text-transform:uppercase;letter-spacing:.7px;margin:8px 0 10px}
+.nav{display:flex;flex-direction:column;gap:5px}
+.nav button{text-align:left;padding:10px 12px;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--txt2);cursor:pointer}
+.nav button.on,.nav button:hover{background:var(--card);color:var(--panda);border-color:var(--line)}
+.nav button:disabled{opacity:.4;cursor:not-allowed}
+.main{padding:28px;max-width:1040px}
+.hero{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:18px}
+.hero h1{font-size:26px;margin-bottom:8px}
+.hero p{color:var(--txt2);line-height:1.7;max-width:680px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:16px;background:rgba(0,208,156,.1);border:1px solid rgba(0,208,156,.32);color:var(--panda);font-size:12px;font-weight:650}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{font-size:15px;margin-bottom:8px}
+.card p,.muted{color:var(--txt2);font-size:12.5px;line-height:1.65}
+.field{margin-top:12px}
+.field label{display:block;color:var(--txt2);font-size:11.5px;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;background:#0a1019;border:1px solid var(--line);border-radius:7px;padding:10px 11px;color:var(--txt);font-family:inherit;font-size:13px;outline:none}
+.field textarea{min-height:120px;resize:vertical;font-family:var(--mono);line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--panda)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.step{padding:6px 10px;border-radius:16px;background:#0a1019;border:1px solid var(--line);color:var(--txt2);font-size:12px}
+.step.on{color:var(--panda);border-color:rgba(0,208,156,.38);background:rgba(0,208,156,.08)}
+.foot{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.notice{border-left:3px solid var(--ai);background:rgba(123,108,246,.08);padding:12px 14px;border-radius:0 8px 8px 0;color:#c4bcff;font-size:12.5px;line-height:1.6}
+.candidate-panel{margin-top:14px;padding:14px;border:1px solid rgba(123,108,246,.38);border-radius:8px;background:rgba(123,108,246,.06)}
+.candidate-head{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.candidate-head>div{padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}
+.candidate-head span{display:block;color:var(--txt3);font-size:10px}.candidate-head b{display:block;margin-top:3px;font-family:var(--mono);font-size:13px}
+.candidate-changes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.candidate-change{display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px;border:1px solid var(--line);border-radius:7px;background:var(--panel);cursor:pointer}
+.candidate-change input{margin-top:3px;accent-color:var(--panda)}
+.candidate-change b{display:block;font-size:12px}.candidate-change p{margin-top:4px;color:var(--txt2);font-size:11px;line-height:1.5}.candidate-change small{display:block;margin-top:5px;color:var(--panda);font-size:10px}
+.save-state{display:none;margin-top:10px;padding:9px 11px;border:1px solid rgba(0,208,156,.3);border-radius:7px;background:rgba(0,208,156,.07);color:var(--panda);font-size:12px}
+.save-state.on{display:block}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:none}.hero{display:block}.grid,.candidate-head,.candidate-changes{grid-template-columns:1fr}.main{padding:18px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-logo-img" src="assets/images/tqx-wordmark.png" alt="TQX"><span>工作流</span>
+  </div>
+  <div class="spacer"></div>
+  <a class="btn" href="index.html">返回超級圖表</a>
+  <button class="btn primary" id="saveTop" onclick="saveFlow()">保存到超級圖表</button>
+</header>
+<div class="layout">
+  <aside class="side">
+    <h4>工作流類型</h4>
+    <div class="nav">
+      <button id="navStrategy" onclick="setType('strategy')">策略工作流</button>
+      <button id="navFactor" onclick="setType('factor')">因子工作流</button>
+      <button id="navReview" onclick="setType('review')">復盤模板</button>
+    </div>
+    <h4>與超級圖表關係</h4>
+    <p class="muted">在工作流中創建、編輯和驗證；在超級圖表中套用到行情、模擬盤 / 實盤和復盤報告。</p>
+  </aside>
+  <main class="main">
+    <section class="hero">
+      <div>
+        <div class="tag" id="contextTag">來自超級圖表</div>
+        <h1 id="title">策略工作流</h1>
+        <p id="subtitle">建立策略規則和風控條件，保存後可回到超級圖表的交易面板調用，做模擬盤 / 實盤應用與復盤分析。</p>
+      </div>
+      <button class="btn primary" id="saveHero" onclick="saveFlow()">保存並同步</button>
+    </section>
+    <div class="notice" id="notice">這是工作流模塊的原型入口頁，用於承接超級圖表中的「創建策略 / 創建因子」動作；完整編排、審批和驗證可在正式工作流模塊中實現。</div>
+    <section class="candidate-panel" id="candidatePanel" hidden>
+      <div class="candidate-head"><div><span>當前策略</span><b>實盤運行策略保持不變</b></div><div><span>候選策略</span><b>待驗證草稿</b></div><div><span>當前狀態</span><b id="candidateStatus" style="color:var(--warn)">待用戶確認</b></div></div>
+      <div class="candidate-changes">
+        <label class="candidate-change"><input id="acceptEntry" type="checkbox" checked><span><b>入場增加 VWAP 回踩確認</b><p>17/86 筆追高入場平均收益 -1.8%，貢獻 38% 的策略虧損。</p><small>建議：偏離後需回踩 VWAP 且不跌破。</small></span></label>
+        <label class="candidate-change"><input id="acceptExit" type="checkbox" checked><span><b>浮盈後收緊移動止損</b><p>11 筆交易浮盈超過 2.2% 後，平均回吐 2.1 個百分點。</p><small>建議：止損距離由 2.5% 收緊至 1.7%。</small></span></label>
+      </div>
+      <div class="save-state" id="saveState">候選策略已保存並同步。返回超級圖表後可開始驗證。</div>
+    </section>
+    <div class="grid">
+      <section class="card">
+        <h3 id="formTitle">策略設定</h3>
+        <div class="steps" id="workflowSteps"><span class="step on">1 定義</span><span class="step on">2 驗證</span><span class="step">3 發佈</span><span class="step">4 圖表應用</span></div>
+        <div class="field"><label>名稱</label><input id="nameInput" value="動量+質量策略"></div>
+        <div class="field"><label>適用標的</label><input id="symbolInput" value="AAPL"></div>
+        <div class="field"><label>運行市場</label><select><option>港股 + 美股</option><option>僅美股</option><option>僅港股</option></select></div>
+        <div class="field"><label id="ruleLabel">策略規則</label><textarea id="ruleInput">if ai.momentum > 65 and orderflow.netBuy > 0:
+  enter_long()
+  trail_stop(2.5%)</textarea></div>
+      </section>
+      <section class="card">
+        <h3 id="syncTitle">同步到超級圖表</h3>
+        <p id="syncDesc">保存後，該工作流會出現在超級圖表的：</p>
+        <div class="steps" id="syncTargets"><span class="step on">右側策略復盤</span><span class="step on">交易面板策略庫</span><span class="step on">圖上持倉標記</span></div>
+        <div class="field"><label>默認用途</label><select id="defaultUse"><option>先模擬盤驗證</option><option>允許實盤調用</option><option>僅復盤分析</option></select></div>
+        <div class="field"><label>風控摘要</label><textarea id="riskInput">單筆風險不超過 1.5%
+移動止損 2.5%
+觸發風控一鍵停止後禁止自動下單</textarea></div>
+        <div class="foot"><button class="btn" onclick="location.href='index.html'">返回超級圖表</button><button class="btn primary" id="saveFoot" onclick="saveFlow()">保存到超級圖表</button></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script>
+const params = new URLSearchParams(location.search);
+let curType = params.get('type') || 'strategy';
+const sym = params.get('symbol') || 'AAPL';
+const candidateMode = params.get('mode') === 'iteration';
+const candidateKey = `tqx.strategyCandidate.${sym}`;
+document.getElementById('symbolInput').value = sym;
+document.getElementById('contextTag').textContent = `來自超級圖表 · ${sym}`;
+function setType(type){
+  if (candidateMode) type = 'strategy';
+  curType = type;
+  document.getElementById('navStrategy').classList.toggle('on', type === 'strategy');
+  document.getElementById('navFactor').classList.toggle('on', type === 'factor');
+  const isFactor = type === 'factor';
+  document.getElementById('title').textContent = isFactor ? '因子工作流' : type === 'review' ? '復盤模板工作流' : '策略工作流';
+  document.getElementById('subtitle').textContent = isFactor
+    ? '建立因子計算邏輯、參數和可視化方式，保存後可回到超級圖表疊加到行情並做復盤。'
+    : type === 'review'
+      ? '建立交易後復盤模板，讓超級圖表把策略、成交、盈虧和圖上標記組成一份復盤報告。'
+      : '建立策略規則和風控條件，保存後可回到超級圖表的交易面板調用，做模擬盤 / 實盤應用與復盤分析。';
+  document.getElementById('formTitle').textContent = isFactor ? '因子設定' : type === 'review' ? '復盤模板設定' : '策略設定';
+  document.getElementById('nameInput').value = isFactor ? 'AI 動量因子' : type === 'review' ? '盤後交易復盤模板' : '動量+質量策略';
+  document.getElementById('ruleLabel').textContent = isFactor ? '因子公式' : type === 'review' ? '復盤欄位' : '策略規則';
+  document.getElementById('ruleInput').value = isFactor ? 'factor = zscore(momentum_20d) + orderflow.netBuyRatio * 0.35' : type === 'review' ? '入場理由\\n退出理由\\n策略信號是否遵守\\n盈虧歸因' : 'if ai.momentum > 65 and orderflow.netBuy > 0:\\n  enter_long()\\n  trail_stop(2.5%)';
+  if (candidateMode) setupCandidateMode();
+}
+function candidateRule(){
+  const acceptEntry = document.getElementById('acceptEntry').checked;
+  const acceptExit = document.getElementById('acceptExit').checked;
+  let rule = 'if ai.momentum > 65 and orderflow.netBuy > 0';
+  if (acceptEntry) rule += ' and close > vwap and pullback_holds_vwap';
+  rule += ':\n  enter_long()';
+  rule += acceptExit ? '\nif unrealized_pnl > 2.2%:\n  trail_stop(1.7%)' : '\ntrail_stop(2.5%)';
+  return rule;
+}
+function markCandidateDirty(){
+  document.getElementById('saveState').classList.remove('on');
+  document.getElementById('candidateStatus').textContent = '待重新保存';
+  document.getElementById('candidateStatus').style.color = 'var(--warn)';
+}
+function setupCandidateMode(){
+  document.body.classList.add('candidate-mode');
+  document.getElementById('navFactor').disabled = true;
+  document.getElementById('navReview').disabled = true;
+  document.getElementById('contextTag').textContent = `策略迭代 · ${sym}`;
+  document.getElementById('title').textContent = `確認候選策略 · ${sym}`;
+  document.getElementById('subtitle').textContent = 'AI 只提出修改建議。請確認、調整並保存候選策略；當前實盤策略不會被覆蓋。';
+  document.getElementById('notice').textContent = '候選策略是獨立草稿。保存後返回超級圖表完成驗證，再決定是否進入模擬盤。';
+  document.getElementById('candidatePanel').hidden = false;
+  document.getElementById('formTitle').textContent = '候選策略設定';
+  document.getElementById('workflowSteps').innerHTML = '<span class="step on">確認 AI 建議</span><span class="step on">修改候選規則</span><span class="step">保存候選策略</span><span class="step">返回驗證</span>';
+  document.getElementById('nameInput').value = '動量+質量候選策略';
+  document.getElementById('symbolInput').readOnly = true;
+  document.getElementById('ruleLabel').textContent = '候選策略規則（可修改）';
+  document.getElementById('syncTitle').textContent = '保存候選策略';
+  document.getElementById('syncDesc').textContent = '保存只會生成工作流候選，不會部署、啟動或替換任何實盤策略。';
+  document.getElementById('syncTargets').innerHTML = '<span class="step on">超級圖表策略復盤</span><span class="step">候選驗證</span><span class="step">模擬盤觀察</span>';
+  document.getElementById('defaultUse').innerHTML = '<option>僅作候選驗證</option>';
+  document.getElementById('riskInput').value = '單筆風險不超過 1.5%\n浮盈達 2.2% 後移動止損 1.7%\n候選策略禁止直接調用實盤賬戶';
+  document.getElementById('saveHero').hidden = true;
+  ['saveTop','saveHero','saveFoot'].forEach(id => document.getElementById(id).textContent = '保存候選策略');
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(candidateKey)); } catch (e) {}
+  if (saved) {
+    document.getElementById('nameInput').value = saved.name || document.getElementById('nameInput').value;
+    document.getElementById('ruleInput').value = saved.rule || candidateRule();
+    document.getElementById('riskInput').value = saved.risk || document.getElementById('riskInput').value;
+    document.getElementById('acceptEntry').checked = (saved.acceptedChanges || []).includes('entry');
+    document.getElementById('acceptExit').checked = (saved.acceptedChanges || []).includes('exit');
+    document.getElementById('saveState').textContent = `候選策略已保存於 ${saved.savedAt}，再次修改後需重新保存才能驗證。`;
+    document.getElementById('saveState').classList.add('on');
+    document.getElementById('candidateStatus').textContent = '候選已保存';
+    document.getElementById('candidateStatus').style.color = 'var(--panda)';
+  } else {
+    document.getElementById('ruleInput').value = candidateRule();
+  }
+  ['acceptEntry','acceptExit'].forEach(id => document.getElementById(id).addEventListener('change', () => {
+    document.getElementById('ruleInput').value = candidateRule();
+    markCandidateDirty();
+  }));
+  ['nameInput','ruleInput','riskInput'].forEach(id => document.getElementById(id).addEventListener('input', markCandidateDirty));
+}
+function saveFlow(){
+  if (candidateMode) {
+    const savedToken = Date.now();
+    const savedAt = new Date(savedToken).toLocaleString('zh-HK', { hour12: false });
+    const acceptedChanges = [];
+    if (document.getElementById('acceptEntry').checked) acceptedChanges.push('entry');
+    if (document.getElementById('acceptExit').checked) acceptedChanges.push('exit');
+    const candidate = {
+      symbol: sym,
+      name: document.getElementById('nameInput').value.trim() || '動量+質量候選策略',
+      status: 'draft',
+      rule: document.getElementById('ruleInput').value,
+      risk: document.getElementById('riskInput').value,
+      acceptedChanges,
+      savedAt,
+      savedToken,
+      source: 'ai-iteration'
+    };
+    localStorage.setItem(candidateKey, JSON.stringify(candidate));
+    document.getElementById('saveState').textContent = `候選策略已保存於 ${savedAt}。返回超級圖表後可開始驗證；當前實盤策略保持不變。`;
+    document.getElementById('saveState').classList.add('on');
+    document.getElementById('candidateStatus').textContent = '候選已保存';
+    document.getElementById('candidateStatus').style.color = 'var(--panda)';
+    document.getElementById('workflowSteps').innerHTML = '<span class="step on">已確認建議</span><span class="step on">已保存候選</span><span class="step on">等待返回</span><span class="step">超級圖表驗證</span>';
+    ['saveTop','saveHero','saveFoot'].forEach(id => document.getElementById(id).textContent = '已保存 · 再次保存');
+    if (window.opener) window.opener.postMessage({ type: 'tqx-strategy-candidate-saved', candidate }, '*');
+    return;
+  }
+  alert('已保存到工作流，並同步到超級圖表策略 / 因子庫（原型演示）');
+}
+setType(curType);
+</script>
+</body>
+</html>
